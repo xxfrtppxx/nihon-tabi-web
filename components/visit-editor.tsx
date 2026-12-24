@@ -53,7 +53,7 @@ export function VisitEditor({
   return (
     <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/40 sm:items-center">
       <div
-        className="w-full max-w-md rounded-t-[var(--radius-lg)] p-6 sm:rounded-[var(--radius-lg)]"
+        className="w-full max-w-md rounded-t-[var(--radius-lg)] p-6 sm:rounded-[var(--radius-lg)] max-lg:max-h-full max-lg:overflow-y-auto"
         style={{ background: "var(--surface)" }}
       >
         {municipality && (

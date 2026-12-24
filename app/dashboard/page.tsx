@@ -118,7 +118,7 @@ export default function DashboardPage() {
   const stats = statsQuery.data;
 
   return (
-    <div className="flex h-[calc(100vh-57px)]" style={{ background: "var(--background)" }}>
+    <div className="flex h-[calc(100vh-57px)] max-lg:h-auto max-lg:flex-col" style={{ background: "var(--background)" }}>
       {statsQuery.isLoading && (
         <p className="p-8">Loading...</p>
       )}
@@ -126,14 +126,14 @@ export default function DashboardPage() {
       {stats && (
         <>
           <div
-            className="flex flex-[2] flex-col border-r"
+            className="flex flex-[2] flex-col border-r max-lg:flex-none max-lg:border-r-0"
             style={{ borderColor: "var(--divider)" }}
           >
             <div
-              className="grid flex-none grid-cols-4 border-b"
+              className="grid flex-none grid-cols-4 border-b max-sm:grid-cols-2"
               style={{ borderColor: "var(--divider)" }}
             >
-              <div className="border-r px-6 py-6" style={{ borderColor: "var(--neutral-300)" }}>
+              <div className="border-r px-6 py-6 max-sm:border-b" style={{ borderColor: "var(--neutral-300)" }}>
                 <p className="text-[40px] leading-[0.86] font-extrabold tracking-tight tabular-nums">
                   {stats.visitedCount}
                 </p>
@@ -141,7 +141,7 @@ export default function DashboardPage() {
                   Visited
                 </p>
               </div>
-              <div className="border-r px-6 py-6" style={{ borderColor: "var(--neutral-300)" }}>
+              <div className="border-r px-6 py-6 max-sm:border-b" style={{ borderColor: "var(--neutral-300)" }}>
                 <p className="text-[40px] leading-[0.86] font-extrabold tracking-tight tabular-nums">
                   {stats.wantToGoCount}
                 </p>
@@ -182,7 +182,7 @@ export default function DashboardPage() {
                     {stats.byRegion.map((r) => (
                       <li
                         key={r.region}
-                        className="grid grid-cols-[150px_1fr_84px] items-center gap-4 border-b py-2"
+                        className="grid grid-cols-[150px_1fr_84px] items-center gap-4 border-b py-2 max-sm:grid-cols-[110px_1fr_56px] max-sm:gap-3"
                         style={{ borderColor: "var(--neutral-300)" }}
                       >
                         <span className="text-[13px] font-semibold">{r.region}</span>
@@ -234,8 +234,8 @@ export default function DashboardPage() {
             )}
           </div>
 
-          <div className="flex w-[420px] flex-none flex-col">
-            <div className="relative flex-1 border-b" style={{ borderColor: "var(--divider)" }}>
+          <div className="flex w-[420px] flex-none flex-col max-lg:w-full max-lg:border-t max-lg:border-[var(--divider)]">
+            <div className="relative flex-1 border-b max-lg:h-[360px] max-lg:flex-none" style={{ borderColor: "var(--divider)" }}>
               <DotMapFill
                 className="absolute inset-0"
                 geojson={prefecturesGeoJSONQuery.data ?? null}

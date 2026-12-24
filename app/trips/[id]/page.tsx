@@ -172,14 +172,14 @@ export default function TripDetailPage({ params }: { params: Promise<{ id: strin
   }
 
   return (
-    <div className="flex h-[calc(100vh-57px)]">
-      <div className="flex flex-1 flex-col overflow-y-auto px-10 py-8">
+    <div className="flex h-[calc(100vh-57px)] max-lg:h-auto max-lg:flex-col">
+      <div className="flex flex-1 flex-col overflow-y-auto px-10 py-8 max-lg:overflow-visible max-sm:px-4 max-sm:py-5">
         <Link href="/trips" className="mb-4 self-start text-xs hover:underline" style={{ color: "var(--accent)" }}>
           ← All trips
         </Link>
 
         <div
-          className="flex items-end justify-between border-b pb-[18px]"
+          className="flex items-end justify-between border-b pb-[18px] max-lg:gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-4"
           style={{ borderColor: "var(--divider)" }}
         >
           <div>
@@ -199,12 +199,12 @@ export default function TripDetailPage({ params }: { params: Promise<{ id: strin
                   if (e.key === "Enter") e.currentTarget.blur();
                   if (e.key === "Escape") setEditingTitle(false);
                 }}
-                className="rounded-[var(--radius-md)] border px-2 py-1 text-[40px] leading-[0.9] font-black tracking-tight"
+                className="rounded-[var(--radius-md)] border px-2 py-1 text-[40px] leading-[0.9] font-black tracking-tight max-sm:w-full"
                 style={{ borderColor: "var(--divider)", background: "var(--surface)" }}
               />
             ) : (
               <h1
-                className="cursor-pointer text-[54px] leading-[0.9] font-black tracking-tight hover:opacity-70"
+                className="cursor-pointer text-[54px] leading-[0.9] font-black tracking-tight hover:opacity-70 max-sm:text-[36px]"
                 onClick={() => {
                   setTitleDraft(trip.title);
                   setEditingTitle(true);
@@ -245,7 +245,7 @@ export default function TripDetailPage({ params }: { params: Promise<{ id: strin
           {days.map((d) => (
             <li
               key={d.id}
-              className="grid grid-cols-[78px_1fr_auto] items-center gap-6 border-b py-4"
+              className="grid grid-cols-[78px_1fr_auto] items-center gap-6 border-b py-4 max-sm:grid-cols-[44px_1fr_auto] max-sm:gap-3"
               style={{ borderColor: "var(--neutral-300)" }}
             >
               <div>
@@ -281,7 +281,7 @@ export default function TripDetailPage({ params }: { params: Promise<{ id: strin
             className="mt-4 flex flex-col gap-3 rounded-[var(--radius-lg)] p-5"
             style={{ background: "var(--surface)", border: "1px solid var(--divider)" }}
           >
-            <div className="flex gap-3">
+            <div className="flex gap-3 max-sm:flex-col">
               <label className="flex flex-1 flex-col gap-1 text-sm">
                 Prefecture
                 <select
@@ -370,8 +370,8 @@ export default function TripDetailPage({ params }: { params: Promise<{ id: strin
         )}
       </div>
 
-      <aside className="flex w-[400px] flex-none flex-col border-l" style={{ borderColor: "var(--divider)" }}>
-        <div className="relative flex-1">
+      <aside className="flex w-[400px] flex-none flex-col border-l max-lg:w-full max-lg:border-t max-lg:border-l-0" style={{ borderColor: "var(--divider)" }}>
+        <div className="relative flex-1 max-lg:h-[360px] max-lg:flex-none">
           {grid.dots.length > 0 && (
             <DotMapSvg
               dots={grid.dots}

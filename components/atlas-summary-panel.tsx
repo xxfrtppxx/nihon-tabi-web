@@ -45,7 +45,7 @@ export function AtlasSummaryPanel({ visits }: { visits: Visit[] }) {
 
   return (
     <aside
-      className="flex w-[300px] flex-none flex-col gap-5 overflow-y-auto border-l p-5"
+      className="flex w-[300px] flex-none flex-col gap-5 overflow-y-auto border-l p-5 max-lg:w-full max-lg:border-t max-lg:border-l-0"
       style={{ borderColor: "var(--divider)" }}
     >
       <div>

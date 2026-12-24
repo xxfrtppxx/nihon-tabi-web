@@ -187,7 +187,10 @@ export default function MapPage() {
     [municipalitiesQuery.data, search],
   );
 
+  // On narrow screens the map and its city card sit above the list, so a
+  // selection made further down the page would otherwise happen off screen.
   function selectPrefecture(id: number) {
+    window.scrollTo(0, 0);
     setPrefectureId(id);
     setSelectedMunicipality(null);
     setEditorRequest(null);
@@ -226,9 +229,9 @@ export default function MapPage() {
   const latestNote = [...selectedVisits].reverse().find((v) => v.note)?.note ?? null;
 
   return (
-    <div className="flex h-[calc(100vh-57px)]">
+    <div className="flex h-[calc(100vh-57px)] max-lg:h-auto max-lg:flex-col">
       <aside
-        className="flex w-[340px] flex-none flex-col overflow-y-auto border-r"
+        className="flex w-[340px] flex-none flex-col overflow-y-auto border-r max-lg:w-full max-lg:border-t max-lg:border-r-0"
         style={{ borderColor: "var(--divider)" }}
       >
         {prefectureId === null ? (
@@ -245,7 +248,7 @@ export default function MapPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search prefecture or city"
-                className="w-full rounded-[var(--radius-md)] border px-3 py-1.5 text-sm"
+                className="w-full rounded-[var(--radius-md)] border px-3 py-1.5 text-sm max-lg:text-base"
                 style={{ borderColor: "var(--divider)", background: "var(--surface)" }}
               />
             </div>
@@ -322,7 +325,7 @@ export default function MapPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={`Search in ${selectedPrefecture?.nameEn ?? ""}`}
-              className="rounded-[var(--radius-md)] border px-3 py-1.5 text-sm"
+              className="rounded-[var(--radius-md)] border px-3 py-1.5 text-sm max-lg:text-base"
               style={{ borderColor: "var(--divider)", background: "var(--surface)" }}
             />
             {municipalitiesQuery.isLoading && <p className="text-sm">Loading...</p>}
@@ -338,7 +341,10 @@ export default function MapPage() {
                 return (
                   <li key={m.id}>
                     <button
-                      onClick={() => setSelectedMunicipality(m)}
+                      onClick={() => {
+                        window.scrollTo(0, 0);
+                        setSelectedMunicipality(m);
+                      }}
                       className="flex w-full items-center justify-between gap-2 border-b px-1 py-2.5 text-left text-sm"
                       style={{
                         borderColor: "var(--neutral-300)",
@@ -367,10 +373,10 @@ export default function MapPage() {
         )}
       </aside>
 
-      <main className="relative flex-1" style={{ background: "var(--background)" }}>
+      <main className="relative flex-1 max-lg:order-first max-lg:h-[70svh] max-lg:flex-none" style={{ background: "var(--background)" }}>
         {prefectureId !== null && (
           <div
-            className="flex h-11 flex-none items-center gap-2.5 border-b px-6 text-[11px] font-semibold tracking-wide uppercase"
+            className="flex h-11 flex-none items-center gap-2.5 border-b px-6 text-[11px] font-semibold tracking-wide uppercase max-lg:overflow-x-auto max-lg:px-3 max-lg:whitespace-nowrap"
             style={{ borderColor: "var(--divider)", background: "var(--neutral-200)" }}
           >
             <button onClick={backToCountry} style={{ color: "var(--accent-700)" }}>
@@ -423,7 +429,7 @@ export default function MapPage() {
 
         {prefectureId === null && (
           <div
-            className="absolute top-6 left-6 rounded-[var(--radius-md)] px-4 py-3.5"
+            className="absolute top-6 left-6 rounded-[var(--radius-md)] px-4 py-3.5 max-lg:top-3 max-lg:left-3"
             style={{ background: "var(--background)", border: "1px solid var(--divider)" }}
           >
             <div className="mb-2.5 text-[10px] font-semibold tracking-[0.14em] text-neutral-600 uppercase">
@@ -447,7 +453,7 @@ export default function MapPage() {
         )}
 
         {prefectureId === null && !selectedMunicipality && (
-          <div className="absolute right-6 bottom-6 flex items-end gap-3">
+          <div className="absolute right-6 bottom-6 flex items-end gap-3 max-lg:right-3 max-lg:bottom-3">
             <div
               className="rounded-[var(--radius-md)] px-4 py-3"
               style={{ background: "var(--background)", border: "1px solid var(--divider)" }}
@@ -474,14 +480,14 @@ export default function MapPage() {
 
         {selectedMunicipality && (
           <div
-            className="absolute bottom-6 left-6 w-[420px] overflow-hidden rounded-[var(--radius-lg)]"
+            className="absolute bottom-6 left-6 w-[420px] overflow-hidden rounded-[var(--radius-lg)] max-lg:right-3 max-lg:bottom-3 max-lg:left-3 max-lg:w-auto"
             style={{ background: "var(--background)", border: "1px solid var(--divider)", boxShadow: "0 14px 40px rgba(29,42,42,.18)" }}
           >
             <div className="flex gap-0.5 p-0.5" style={{ background: "var(--foreground)" }}>
               {[0, 1, 2].map((i) => {
                 const photo = selectedPhotos[i];
                 return (
-                  <div key={i} className="relative h-[120px] min-w-0 flex-1 overflow-hidden rounded-[10px] bg-neutral-700">
+                  <div key={i} className="relative h-[120px] min-w-0 flex-1 overflow-hidden rounded-[10px] bg-neutral-700 max-lg:h-[72px]">
                     {photo && <Image src={photo.url} alt="" fill sizes="140px" className="object-cover" />}
                   </div>
                 );

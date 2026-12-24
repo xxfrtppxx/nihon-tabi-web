@@ -133,8 +133,8 @@ export default function CityDetailPage({
   const heroPhoto = photos[0];
 
   return (
-    <div className="flex h-[calc(100vh-57px)]">
-      <div className="flex flex-1 flex-col overflow-y-auto">
+    <div className="flex h-[calc(100vh-57px)] max-lg:h-auto max-lg:flex-col">
+      <div className="flex flex-1 flex-col overflow-y-auto max-lg:overflow-visible">
         <div className="relative h-[252px] flex-none border-b" style={{ borderColor: "var(--divider)" }}>
           {heroPhoto ? (
             <Image src={heroPhoto.url} alt="" fill sizes="1000px" className="object-cover" />
@@ -153,16 +153,16 @@ export default function CityDetailPage({
           </button>
         </div>
 
-        <div className="flex flex-col gap-5 px-10 py-6">
+        <div className="flex flex-col gap-5 px-10 py-6 max-sm:px-4">
           <div
-            className="flex items-end justify-between gap-6 border-b pb-[18px]"
+            className="flex items-end justify-between gap-6 border-b pb-[18px] max-sm:flex-col max-sm:items-start max-sm:gap-4"
             style={{ borderColor: "var(--divider)" }}
           >
             <div>
               <div className="mb-2.5 text-[10px] font-semibold tracking-[0.14em] text-neutral-600 uppercase">
                 {prefecture ? `${placeName(prefecture.nameEn, prefecture.nameJa)} · ${prefecture.region}` : ""}
               </div>
-              <h1 className="text-[52px] leading-[0.9] font-black tracking-tight">
+              <h1 className="text-[52px] leading-[0.9] font-black tracking-tight max-sm:text-[36px]">
                 {municipality.nameEn}
                 <span className="ml-3.5 text-2xl font-medium tracking-normal text-neutral-600">
                   {municipality.nameJa}
@@ -185,7 +185,7 @@ export default function CityDetailPage({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-7">
+          <div className="grid grid-cols-2 gap-7 max-sm:grid-cols-1">
             <div>
               <div className="mb-3 text-[10px] font-semibold tracking-[0.14em] text-neutral-600 uppercase">
                 Records
@@ -252,7 +252,7 @@ export default function CityDetailPage({
         </div>
       </div>
 
-      <aside className="flex w-[320px] flex-none flex-col border-l" style={{ borderColor: "var(--divider)" }}>
+      <aside className="flex w-[320px] flex-none flex-col border-l max-lg:w-full max-lg:border-t max-lg:border-l-0" style={{ borderColor: "var(--divider)" }}>
         <div className="relative h-[300px] flex-none border-b" style={{ borderColor: "var(--divider)" }}>
           {grid.dots.length > 0 && (
             <DotMapSvg

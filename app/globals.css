@@ -79,3 +79,14 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }
+
+/* iOS Safari zooms the page when a focused field's text is under 16px. */
+@layer base {
+  @media (width < 64rem) {
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
