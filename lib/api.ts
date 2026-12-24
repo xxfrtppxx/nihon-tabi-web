@@ -28,7 +28,7 @@ async function request<T>(
   });
 
   if (res.status === 401 && retry) {
-    const refreshed = await tryRefresh();
+    const refreshed = await tryRefresh(token);
     if (refreshed) return request<T>(path, init, false);
   }
 
@@ -41,8 +41,18 @@ async function request<T>(
   return res.json();
 }
 
-async function tryRefresh(): Promise<boolean> {
-  if (!getAccessToken()) return false;
+// Refresh tokens are single-use, so refreshes must not overlap, even across tabs.
+async function tryRefresh(staleToken: string | null): Promise<boolean> {
+  return await navigator.locks.request("nihon-tabi-refresh", async () => {
+    const current = getAccessToken();
+    if (!current) return false;
+    // Someone else in this tab refreshed while we waited.
+    if (current !== staleToken) return true;
+    return refreshTokens();
+  });
+}
+
+async function refreshTokens(): Promise<boolean> {
   try {
     const res = await fetch(`${BASE_URL}/auth/refresh`, {
       method: "POST",
