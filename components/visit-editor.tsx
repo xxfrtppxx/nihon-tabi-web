@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   geoApi,
+  MAX_PHOTO_BYTES,
   photosApi,
   visitsApi,
   type Municipality,
@@ -393,7 +394,7 @@ function VisitEntryForm({
   const [note, setNote] = useState(existingVisit?.note ?? "");
   const [rating, setRating] = useState(existingVisit?.rating ?? 0);
   const [photos, setPhotos] = useState<VisitPhoto[]>(existingVisit?.photos ?? []);
-  const [photoError, setPhotoError] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
   const [savingAnother, setSavingAnother] = useState(false);
   const [whereOpen, setWhereOpen] = useState(false);
   const [whereQuery, setWhereQuery] = useState("");
@@ -497,7 +498,7 @@ function VisitEntryForm({
       setNote("");
       setRating(0);
       setPhotos([]);
-      setPhotoError(false);
+      setPhotoError(null);
     } finally {
       setSavingAnother(false);
     }
@@ -508,12 +509,11 @@ function VisitEntryForm({
       const id = await ensureVisitId();
       return photosApi.upload(id, file);
     },
-    onMutate: () => setPhotoError(false),
     onSuccess: (photo) => {
       setPhotos((prev) => [...prev, photo]);
       invalidate();
     },
-    onError: () => setPhotoError(true),
+    onError: () => setPhotoError("Failed to upload photo. Please try again."),
   });
 
   const removePhotoMutation = useMutation({
@@ -531,9 +531,13 @@ function VisitEntryForm({
   async function handleFilesSelected(e: React.ChangeEvent<HTMLInputElement>) {
     const files = Array.from(e.target.files ?? []);
     e.target.value = "";
-    for (const file of files) {
+    setPhotoError(null);
+    const tooLarge = files.filter((file) => file.size > MAX_PHOTO_BYTES);
+    // Checked before uploading, so a rejected file never creates the visit.
+    for (const file of files.filter((f) => !tooLarge.includes(f))) {
       await uploadPhotoMutation.mutateAsync(file).catch(() => {});
     }
+    if (tooLarge.length > 0) setPhotoError("Photos must be 15 MB or smaller.");
   }
 
   return (
@@ -792,7 +796,7 @@ function VisitEntryForm({
             />
           </div>
           {photoError && (
-            <p className="text-sm text-red-600">Failed to upload photo. Please try again.</p>
+            <p className="text-sm text-red-600">{photoError}</p>
           )}
         </div>
       )}

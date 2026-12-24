@@ -189,11 +189,14 @@ export const visitsApi = {
     request<{ success: boolean }>(`/visits/${id}`, { method: "DELETE" }),
 };
 
+// The API refuses to issue an upload link for anything larger.
+export const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
+
 export const photosApi = {
-  presign: (visitId: string, contentType: string) =>
+  presign: (visitId: string, contentType: string, size: number) =>
     request<{ uploadUrl: string; publicUrl: string }>(
       `/visits/${visitId}/photos/presign`,
-      { method: "POST", body: JSON.stringify({ contentType }) },
+      { method: "POST", body: JSON.stringify({ contentType, size }) },
     ),
   add: (visitId: string, url: string) =>
     request<VisitPhoto>(`/visits/${visitId}/photos`, {
@@ -203,7 +206,11 @@ export const photosApi = {
   remove: (photoId: string) =>
     request<{ success: boolean }>(`/photos/${photoId}`, { method: "DELETE" }),
   upload: async (visitId: string, file: File) => {
-    const { uploadUrl, publicUrl } = await photosApi.presign(visitId, file.type);
+    const { uploadUrl, publicUrl } = await photosApi.presign(
+      visitId,
+      file.type,
+      file.size,
+    );
     const res = await fetch(uploadUrl, {
       method: "PUT",
       headers: { "Content-Type": file.type },
