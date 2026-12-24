@@ -26,11 +26,11 @@ export function NavBar() {
 
   return (
     <nav
-      className="flex items-stretch overflow-x-auto border-b"
+      className="flex items-stretch overflow-x-auto border-b max-lg:flex-wrap"
       style={{ borderColor: "var(--divider)" }}
     >
       <div
-        className="flex flex-none items-center gap-2 border-r px-4 sm:px-6"
+        className="flex flex-none items-center gap-2 border-r px-4 sm:px-6 max-lg:py-3"
         style={{ borderColor: "var(--divider)" }}
       >
         <span className="text-[19px] font-black tracking-tight whitespace-nowrap">
@@ -41,7 +41,7 @@ export function NavBar() {
         </span>
       </div>
 
-      <div className="flex flex-none items-center gap-1 px-1 py-[13px]">
+      <div className="flex flex-none items-center gap-1 px-1 py-[13px] max-lg:order-last max-lg:w-full max-lg:justify-center max-lg:border-t max-lg:border-[var(--divider)] max-lg:py-2">
         {TABS.map((tab) => {
           const active = pathname === tab.href || pathname?.startsWith(tab.href + "/");
           return (
