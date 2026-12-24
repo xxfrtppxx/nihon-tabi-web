@@ -187,7 +187,10 @@ export default function MapPage() {
     [municipalitiesQuery.data, search],
   );
 
+  // On narrow screens the map and its city card sit above the list, so a
+  // selection made further down the page would otherwise happen off screen.
   function selectPrefecture(id: number) {
+    window.scrollTo(0, 0);
     setPrefectureId(id);
     setSelectedMunicipality(null);
     setEditorRequest(null);
@@ -245,7 +248,7 @@ export default function MapPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search prefecture or city"
-                className="w-full rounded-[var(--radius-md)] border px-3 py-1.5 text-sm"
+                className="w-full rounded-[var(--radius-md)] border px-3 py-1.5 text-sm max-lg:text-base"
                 style={{ borderColor: "var(--divider)", background: "var(--surface)" }}
               />
             </div>
@@ -322,7 +325,7 @@ export default function MapPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={`Search in ${selectedPrefecture?.nameEn ?? ""}`}
-              className="rounded-[var(--radius-md)] border px-3 py-1.5 text-sm"
+              className="rounded-[var(--radius-md)] border px-3 py-1.5 text-sm max-lg:text-base"
               style={{ borderColor: "var(--divider)", background: "var(--surface)" }}
             />
             {municipalitiesQuery.isLoading && <p className="text-sm">Loading...</p>}
@@ -338,7 +341,10 @@ export default function MapPage() {
                 return (
                   <li key={m.id}>
                     <button
-                      onClick={() => setSelectedMunicipality(m)}
+                      onClick={() => {
+                        window.scrollTo(0, 0);
+                        setSelectedMunicipality(m);
+                      }}
                       className="flex w-full items-center justify-between gap-2 border-b px-1 py-2.5 text-left text-sm"
                       style={{
                         borderColor: "var(--neutral-300)",

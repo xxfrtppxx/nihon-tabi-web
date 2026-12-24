@@ -179,7 +179,7 @@ export default function TripDetailPage({ params }: { params: Promise<{ id: strin
         </Link>
 
         <div
-          className="flex items-end justify-between border-b pb-[18px] max-sm:flex-col max-sm:items-start max-sm:gap-4"
+          className="flex items-end justify-between border-b pb-[18px] max-lg:gap-6 max-sm:flex-col max-sm:items-start max-sm:gap-4"
           style={{ borderColor: "var(--divider)" }}
         >
           <div>
